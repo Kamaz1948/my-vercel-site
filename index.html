@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Walmart $750 Holiday Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wm-blue: #0071ce;
+      --wm-blue-dark: #004f9a;
+      --wm-navy: #002d62;
+      --wm-yellow: #ffc220;
+      --bg-top: #f2f7ff;
+      --bg-bottom: #e8f1fb;
+      --card-white: #ffffff;
+      --text-main: #1b2430;
+      --text-muted: #5f6c7b;
+      --shadow-soft: 0 8px 24px rgba(0, 79, 154, 0.08);
+      --shadow-card: 0 16px 36px rgba(0, 79, 154, 0.25);
+      --shadow-btn: 0 10px 24px rgba(0, 113, 206, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, #ffffff 48%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 100px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      padding: 20px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Brand Header */
+    .brand-bar {
+      width: 100%;
+      text-align: center;
+      padding: 8px 0 18px;
+      border-bottom: 1px solid rgba(0, 113, 206, 0.08);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .brand-bar span {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--wm-blue-dark);
+      text-transform: uppercase;
+    }
+
+    .spark-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Hero Title */
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 40px;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .accent {
+      display: block;
+      font-style: italic;
+      color: var(--wm-blue);
+    }
+
+    .hero p {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Digital Reward Card */
+    .reward-card {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      padding: 22px 22px 20px;
+      background: linear-gradient(135deg, #003b7a 0%, #0071ce 60%, #1a90e8 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 24px;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .reward-card::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      right: -25%;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 194, 32, 0.22) 0%, rgba(255, 194, 32, 0) 70%);
+      pointer-events: none;
+    }
+
+    .reward-card::after {
+      content: "";
+      position: absolute;
+      bottom: -40%;
+      left: -15%;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .reward-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card-brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: right;
+      line-height: 1.25;
+      opacity: 0.9;
+    }
+
+    .card-middle {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 14px;
+    }
+
+    .value-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+
+    .value-amount {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .value-amount .cents {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 8px;
+      margin-left: 3px;
+      opacity: 0.95;
+    }
+
+    .card-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .card-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    /* Steps List */
+    .steps {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .step-item {
+      background: var(--card-white);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(0, 113, 206, 0.08);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--wm-blue-dark), var(--wm-blue));
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    /* Disclaimer */
+    .disclaimer-text {
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      padding: 0 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Primary CTA Button */
+    .cta-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--wm-blue-dark) 0%, var(--wm-blue) 55%, #0080e6 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(0, 113, 206, 0.42);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .eligibility-note {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 10px;
+      color: #8c98a6;
+      line-height: 1.4;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(0, 113, 206, 0.1);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .sticky-bar-inner {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .sticky-bar .cta-btn {
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+
+    .icon-sm {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Top Brand Bar -->
+    <header class="brand-bar">
+      <span>Walmart</span>
+      <svg class="spark-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <g stroke="#ffc220" stroke-width="2.6" stroke-linecap="round">
+          <line x1="12" y1="2.5" x2="12" y2="6.5" />
+          <line x1="12" y1="17.5" x2="12" y2="21.5" />
+          <line x1="3.77" y1="7.25" x2="7.23" y2="9.25" />
+          <line x1="16.77" y1="14.75" x2="20.23" y2="16.75" />
+          <line x1="20.23" y1="7.25" x2="16.77" y2="9.25" />
+          <line x1="7.23" y1="14.75" x2="3.77" y2="16.75" />
+        </g>
+      </svg>
+    </header>
+
+    <!-- Hero Headline -->
+    <section class="hero">
+      <h1>
+        Walmart
+        <span class="accent">Holiday</span>
+        Rewards
+      </h1>
+      <p>Claim your $750 Walmart gift reward</p>
+    </section>
+
+    <!-- Digital Reward Card -->
+    <a class="reward-card" href="https://giftclick.org/?offer_id=3291&aff_id=213715" rel="noopener noreferrer">
+      <div class="card-top">
+        <div class="card-brand">
+          <span>Walmart</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <g stroke="#ffc220" stroke-width="2.8" stroke-linecap="round">
+              <line x1="12" y1="2.5" x2="12" y2="6.5" />
+              <line x1="12" y1="17.5" x2="12" y2="21.5" />
+              <line x1="3.77" y1="7.25" x2="7.23" y2="9.25" />
+              <line x1="16.77" y1="14.75" x2="20.23" y2="16.75" />
+              <line x1="20.23" y1="7.25" x2="16.77" y2="9.25" />
+              <line x1="7.23" y1="14.75" x2="3.77" y2="16.75" />
+            </g>
+          </svg>
+        </div>
+        <div class="card-badge">DIGITAL<br />REWARD</div>
+      </div>
+
+      <div class="card-middle">
+        <div class="value-label">Reward Value</div>
+        <div class="value-amount">
+          $750<span class="cents">.00</span>
+        </div>
+      </div>
+
+      <div class="card-bottom">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <div class="card-tag">Holiday Gift Reward</div>
+      </div>
+    </a>
+
+    <!-- 4-Step Guide -->
+    <section class="steps" aria-label="How to claim">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">Tap "Yes! Claim My $750 Now"</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">Enter your email and basic info</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">Complete 5+ qualifying deals</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-text">Receive your reward after verification</div>
+      </div>
+    </section>
+
+    <p class="disclaimer-text">
+      Qualifying deals may include app downloads, games, surveys, or trial subscriptions. Some deals may require purchases.
+    </p>
+
+    <!-- Main CTA -->
+    <a class="cta-btn" href="https://giftclick.org/?offer_id=3291&aff_id=213715" rel="noopener noreferrer" onclick="window.location.href=this.href; return false;">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 12 20 22 4 22 4 12"></polyline>
+        <rect x="2" y="7" width="20" height="5"></rect>
+        <line x1="12" y1="22" x2="12" y2="7"></line>
+        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+      </svg>
+      <span>Yes! Claim My $750 Now</span>
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+
+    <div class="eligibility-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <polyline points="9 12 11 14 15 10"></polyline>
+      </svg>
+      <span>Review eligibility and offer terms on the next page</span>
+    </div>
+
+    <footer class="footer-note">
+      Independent promo page. Not affiliated with Walmart. Rewards not guaranteed.
+    </footer>
+  </main>
+
+  <!-- Sticky Bottom CTA -->
+  <div class="sticky-bar">
+    <div class="sticky-bar-inner">
+      <a class="cta-btn" href="https://giftclick.org/?offer_id=3291&aff_id=213715" rel="noopener noreferrer" onclick="window.location.href=this.href; return false;">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 12 20 22 4 22 4 12"></polyline>
+          <rect x="2" y="7" width="20" height="5"></rect>
+          <line x1="12" y1="22" x2="12" y2="7"></line>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <span>Yes! Claim My $750 Now</span>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
